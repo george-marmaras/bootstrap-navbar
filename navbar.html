@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EASK Navbar</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css"/>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Raleway:wght@400;500;600&display=swap');
+
+    :root {
+      --bg-dark: #1a1a18;
+      --olive-green: #8a9a3a;
+      --olive-light: #a8bb4a;
+      --text-light: #d4d0c8;
+      --border-color: #333330;
+    }
+
+    body {
+      background: var(--bg-dark);
+      font-family: 'Raleway', sans-serif;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background-color: #111110;
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.6rem 2rem;
+      min-height: 90px;
+    }
+
+    /* Logo text */
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .navbar-brand .logo-icon {
+      width: 60px;
+      height: 60px;
+      /* SVG-based pillar icon approximation */
+      flex-shrink: 0;
+    }
+
+    .navbar-brand .brand-text {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--text-light);
+      letter-spacing: 0.05em;
+      line-height: 1.5;
+      text-transform: uppercase;
+      max-width: 220px;
+    }
+
+    /* Nav links */
+    .navbar-nav .nav-link {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-light) !important;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.5rem 0.9rem !important;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+      color: var(--olive-green) !important;
+    }
+
+    .navbar-nav .nav-link.active {
+      color: var(--olive-green) !important;
+    }
+
+    /* Dropdown caret styling */
+    .navbar-nav .dropdown-toggle::after {
+      border-color: var(--olive-green) transparent transparent transparent;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* Dropdown menu */
+    .dropdown-menu {
+      background-color: #111110;
+      border: 1px solid var(--border-color);
+      border-radius: 0;
+      padding: 0.5rem 0;
+      min-width: 200px;
+    }
+
+    .dropdown-item {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-light);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.55rem 1.4rem;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .dropdown-item:hover {
+      background-color: rgba(138, 154, 58, 0.12);
+      color: var(--olive-green);
+    }
+
+    /* Divider before language */
+    .nav-divider {
+      width: 1px;
+      height: 22px;
+      background: var(--border-color);
+      margin: auto 0.4rem;
+      align-self: center;
+    }
+
+    /* Language switcher */
+    .lang-switcher {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lang-switcher img {
+      width: 20px;
+      height: 14px;
+      object-fit: cover;
+      border-radius: 2px;
+    }
+
+    .lang-switcher span {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-light);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* Toggler */
+    .navbar-toggler {
+      border: 1px solid var(--border-color);
+      padding: 4px 8px;
+    }
+
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28212,208,200,0.85%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    /* ── OFFCANVAS (mobile) ── */
+    .offcanvas {
+      background-color: #222222;
+      max-width: 800px;
+    }
+
+    .offcanvas-header {
+      padding: 1.5rem 1.5rem 0.5rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .offcanvas-header .logo-icon {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 0.5rem;
+      display: block;
+    }
+
+    .btn-close {
+      filter: invert(1) brightness(0.7);
+    }
+
+    .offcanvas-body {
+      padding: 1.2rem 1.5rem;
+    }
+
+    .offcanvas-body .nav-link {
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-light) !important;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.75rem 0 !important;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .offcanvas-body .nav-link.active {
+      color: var(--olive-green) !important;
+    }
+
+    .offcanvas-body .nav-link:hover {
+      color: var(--olive-green) !important;
+    }
+
+    .offcanvas-body .sub-link {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-light);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.5rem 0 0.5rem 1.2rem;
+      display: block;
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .offcanvas-body .sub-link::before {
+      content: "• ";
+      color: var(--olive-green);
+    }
+
+    .offcanvas-body .sub-link:hover {
+      color: var(--olive-green);
+    }
+
+    .offcanvas-lang {
+      display: flex;
+      gap: 18px;
+      padding: 1rem 0 0.5rem;
+    }
+
+    .offcanvas-lang a {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      color: var(--text-light);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+    }
+
+    .offcanvas-lang a img {
+      width: 22px;
+      height: 15px;
+      border-radius: 2px;
+      object-fit: cover;
+    }
+
+    .offcanvas-social {
+      margin-top: 1rem;
+    }
+
+    .offcanvas-social p {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.75rem;
+      color: #888;
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* Logo SVG pillars */
+    .logo-svg {
+      fill: var(--olive-green);
+    }
+
+    /* Demo page background */
+    .demo-bg {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 30% 40%, rgba(40,55,10,0.35) 0%, transparent 65%),
+        #111110;
+    }
+
+
+
+
+
+
+
+.divy {
+  width: min(100%, 90vw);
+  margin: 60px auto;
+  padding-top: 20px;
+}
+
+
+ .logo img {
+      max-height: 50px; /* Keep the logo at a reasonable height */
+    }
+
+
+/*Instead of hard breakpoints, use clamp() so the logo scales fluidly as the screen shrinks.*/
+.logo img {
+  max-height: clamp(36px, 5vw, 50px);
+}
+
+.offcanvas-logo {
+  max-width: 180px; /* You can adjust this value */
+  height: auto; /* Ensure the aspect ratio is maintained */
+  padding: 25px;
+  margin: auto;
+}
+
+/*.offcanvas{
+  width: 800px;
+}
+*/
+
+
+
+
+
+
+
+
+
+
+  </style>
+</head>
+<body class="demo-bg">
+
+<!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid px-4">
+
+    <!-- Brand / Logo -->
+    <a class="navbar-brand logo" href="#">
+      <img src="img/White-Text-Sanitized-English.svg" alt="Logo">
+    </a>
+
+    <!-- Mobile toggler -->
+    <button class="navbar-toggler d-lg-none" type="button"
+            data-bs-toggle="offcanvas" data-bs-target="#mobileMenu"
+            aria-controls="mobileMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Desktop nav -->
+    <div class="collapse navbar-collapse justify-content-end" id="navbarMain">
+      <ul class="navbar-nav align-items-center gap-1">
+
+        <li class="nav-item">
+          <a class="nav-link active" href="#">Home</a>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button"
+             data-bs-toggle="dropdown" aria-expanded="false">
+            The Union
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Profile</a></li>
+            <li><a class="dropdown-item" href="#">Facilities</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button"
+             data-bs-toggle="dropdown" aria-expanded="false">
+            Products
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Extra Virgin Olive Oil</a></li>
+            <li><a class="dropdown-item" href="#">Table Olives</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#">Blog</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#">Contact</a>
+        </li>
+
+        <!-- Divider -->
+        <li class="nav-item"><div class="nav-divider"></div></li>
+
+        <!-- Language -->
+        <li class="nav-item">
+          <a class="nav-link lang-switcher" href="#">
+            <img src="https://flagcdn.com/gr.svg" alt="Greek flag"/>
+            <span>EL</span>
+          </a>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════ OFFCANVAS (mobile) ═══════════════════════════ -->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="mobileMenu">
+  <div class="offcanvas-header justify-content-between align-items-start">
+    <img src="img/Green-Sanitized.svg" alt="Offcanvas Image" class="img-fluid mb-3 offcanvas-logo">
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+
+  <div class="offcanvas-body">
+    <nav class="d-flex flex-column">
+
+      <a class="nav-link active" href="#">ΑΡΧΙΚΗ</a>
+
+      <!-- The Union accordion -->
+      <a class="nav-link d-flex justify-content-between align-items-center"
+         data-bs-toggle="collapse" href="#unionCollapse">
+        ΕΝΩΣΗ
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor"
+             class="bi bi-chevron-up" viewBox="0 0 16 16">
+          <path d="M7.646 4.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1-.708.708L8 5.707l-5.646 5.647a.5.5 0 0 1-.708-.708z"/>
+        </svg>
+      </a>
+      <div class="collapse show" id="unionCollapse">
+        <a class="sub-link" href="#">ΠΡΟΦΙΛ</a>
+        <a class="sub-link" href="#">ΕΓΚΑΤΑΣΤΑΣΕΙΣ</a>
+      </div>
+
+      <!-- Products accordion -->
+      <a class="nav-link d-flex justify-content-between align-items-center"
+         data-bs-toggle="collapse" href="#productsCollapse">
+        ΠΡΟΪΟΝΤΑ
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor"
+             class="bi bi-chevron-down" viewBox="0 0 16 16">
+          <path d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/>
+        </svg>
+      </a>
+      <div class="collapse" id="productsCollapse">
+        <a class="sub-link" href="#">Extra Virgin Olive Oil</a>
+        <a class="sub-link" href="#">Table Olives</a>
+      </div>
+
+      <a class="nav-link" href="#">ΕΝΗΜΕΡΩΣΗ</a>
+      <a class="nav-link" href="#">ΕΠΙΚΟΙΝΩΝΙΑ</a>
+
+      <!-- Language -->
+      <div class="offcanvas-lang">
+        <a href="#">
+          <img src="https://flagcdn.com/gr.svg" alt="Greek"/>
+          EL
+        </a>
+        <a href="#">
+          <img src="https://flagcdn.com/gb.svg" alt="English"/>
+          EN
+        </a>
+      </div>
+
+      <!-- Social -->
+      <div class="offcanvas-social">
+        <p>Ακολουθήστε Μας</p>
+        <a href="#" style="color:#aaa; font-size:1.3rem;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
+               viewBox="0 0 16 16">
+            <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/>
+          </svg>
+        </a>
+      </div>
+
+    </nav>
+  </div>
+</div>
+
+
+<section class="divy">
+  <div>
+    <p>
+      The standard Lorem Ipsum passage, used since the 1500s
+"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+
+Section 1.10.32 of "de Finibus Bonorum et Malorum", written by Cicero in 45 BC
+"Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur? Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur?"
+
+1914 translation by H. Rackham
+"But I must explain to you how all this mistaken idea of denouncing pleasure and praising pain was born and I will give you a complete account of the system, and expound the actual teachings of the great explorer of the truth, the master-builder of human happiness. No one rejects, dislikes, or avoids pleasure itself, because it is pleasure, but because those who do not know how to pursue pleasure rationally encounter consequences that are extremely painful. Nor again is there anyone who loves or pursues or desires to obtain pain of itself, because it is pain, but because occasionally circumstances occur in which toil and pain can procure him some great pleasure. To take a trivial example, which of us ever undertakes laborious physical exercise, except to obtain some advantage from it? But who has any right to find fault with a man who chooses to enjoy a pleasure that has no annoying consequences, or one who avoids a pain that produces no resultant pleasure?"
+
+Section 1.10.33 of "de Finibus Bonorum et Malorum", written by Cicero in 45 BC
+"At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere possimus, omnis voluptas assumenda est, omnis dolor repellendus. Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet ut et voluptates repudiandae sint et molestiae non recusandae. Itaque earum rerum hic tenetur a sapiente delectus, ut aut reiciendis voluptatibus maiores alias consequatur aut perferendis doloribus asperiores repellat."
+
+1914 translation by H. Rackham
+"On the other hand, we denounce with righteous indignation and dislike men who are so beguiled and demoralized by the charms of pleasure of the moment, so blinded by desire, that they cannot foresee the pain and trouble that are bound to ensue; and equal blame belongs to those who fail in their duty through weakness of will, which is the same as saying through shrinking from toil and pain. These cases are perfectly simple and easy to distinguish. In a free hour, when our power of choice is untrammelled and when nothing prevents our being able to do what we like best, every pleasure is to be welcomed and every pain avoided. But in certain circumstances and owing to the claims of duty or the obligations of business it will frequently occur that pleasures have to be repudiated and annoyances accepted. The wise man therefore always holds in these matters to this principle of selection: he rejects pleasures to secure other greater pleasures, or else he endures pains to avoid worse pains."
+    </p>
+  </div>
+  </section>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
